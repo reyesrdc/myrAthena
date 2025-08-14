@@ -1,0 +1,23 @@
+//===== rAthena Script =======================================
+//= Clock NPC
+//===== Description: =========================================
+//= Clock NPC script.
+//============================================================
+
+aegis,89,84,4	script	Clock	111,{
+	OnInit:
+		callsub OnUpdateClock;
+		initnpctimer;
+		end;
+
+	OnTimer1000:
+		callsub OnUpdateClock;
+		initnpctimer;
+		end;
+
+	OnUpdateClock:
+		.@format = 1;	// 0 = 12-hour, 1 = 24-hour
+		delwaitingroom;
+		waitingroom ((.@format ? "      " : "    ") + gettimestr((.@format ? "%T" : "%r"), 21)), 0;
+		return;
+}

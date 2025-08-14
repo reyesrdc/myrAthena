@@ -1,0 +1,72 @@
+//===== rAthena Script =======================================
+//= Custom Warp for Aegis City
+//===== Description: =========================================
+//= Custom Warp for Aegis City (Pre-Renewal).
+//============================================================
+
+// Warp Portal Inside Aegis City
+aegis,84,20,1	warp	aegis_exit		1,1,prontera,116,72
+
+aegis,84,131,1	warp	aegis_guild_enter	1,1,aegis_guild,20,10
+aegis_guild,20,6,1	warp	aegis_guild_exit		1,1,aegis,84,127
+
+aegis,49,68,1	warp	aegis_store_enter	1,1,aegis_store,47,20
+aegis_store,51,20,1	warp	aegis_store_exit		1,1,aegis,53,68
+
+aegis,123,68,1	warp	aegis_trade_enter	1,1,aegis_trade,16,35
+aegis_trade,12,35,1	warp	aegis_trade_exit	1,1,aegis,119,68
+
+aegis,115,115,1	warp	aegis_works_enter	1,1,aegis_works,20,10
+aegis_works,20,6,1	warp	aegis_works_exit		1,1,aegis,112,112
+
+
+// Warper NPC to Aegis City
+-	script	Aegis Warper	-1,{
+	mes "[Aegis Warper]";
+	mes "Heading to Aegis City? You're in the right place.";
+	mes "Only special gates like mine can take you there safely.";
+	mes "Step forward when you're ready.";
+	switch(select("^1A66FFYes, I'm ready!^000000:^777777Cancel^000000")) {
+		case 1:
+			warp "aegis",84,24;
+			break;
+		case 2:
+			clear;
+			mes "[Aegis Warper]";
+			mes "Okay then.";
+			break;
+	}
+	end;
+
+	OnNaviGenerate:
+		naviregisterwarp("Aegis Warper > Aegis City", "aegis", 84, 24);
+}
+
+prontera,123,77,4	duplicate(Aegis Warper)	Aegis Warper#prontera	894
+alberta,128,60,4	duplicate(Aegis Warper)	Aegis Warper#alberta	894
+aldebaran,146,114,4	duplicate(Aegis Warper)	Aegis Warper#aldebaran	894
+amatsu,102,154,6	duplicate(Aegis Warper)	Aegis Warper#amatsu	894
+ayothaya,221,180,4	duplicate(Aegis Warper)	Aegis Warper#ayothaya	894
+brasilis,199,211,4	duplicate(Aegis Warper)	Aegis Warper#brasilis	894
+comodo,215,148,4	duplicate(Aegis Warper)	Aegis Warper#comodo	894
+einbech,188,123,4	duplicate(Aegis Warper)	Aegis Warper#einbech	894
+einbroch,242,198,4	duplicate(Aegis Warper)	Aegis Warper#einbroch	894
+geffen,129,47,4	duplicate(Aegis Warper)	Aegis Warper#geffen	894
+gonryun,167,110,4	duplicate(Aegis Warper)	Aegis Warper#gonryun	894
+hugel,98,164,4	duplicate(Aegis Warper)	Aegis Warper#hugel	894
+izlude,135,119,4	duplicate(Aegis Warper)	Aegis Warper#izlude	894
+jawaii,251,128,4	duplicate(Aegis Warper)	Aegis Warper#jawaii	894
+lighthalzen,164,86,4	duplicate(Aegis Warper)	Aegis Warper#lighthalzen	894
+louyang,224,98,4	duplicate(Aegis Warper)	Aegis Warper#louyang	894
+xmas,153,125,4	duplicate(Aegis Warper)	Aegis Warper#xmas	894
+manuk,272,145,6	duplicate(Aegis Warper)	Aegis Warper#manuk	894
+mid_camp,208,235,6	duplicate(Aegis Warper)	Aegis Warper#mid_camp	894
+morocc,168,74,4	duplicate(Aegis Warper)	Aegis Warper#morocc	894
+moscovia,240,193,4	duplicate(Aegis Warper)	Aegis Warper#moscovia	894
+niflheim,201,186,4	duplicate(Aegis Warper)	Aegis Warper#niflheim	894
+payon,165,101,6	duplicate(Aegis Warper)	Aegis Warper#payon	894
+rachel,106,130,6	duplicate(Aegis Warper)	Aegis Warper#rachel	894
+splendide,206,154,4	duplicate(Aegis Warper)	Aegis Warper#splendide	894
+umbala,95,162,6	duplicate(Aegis Warper)	Aegis Warper#umbala	894
+veins,197,113,6	duplicate(Aegis Warper)	Aegis Warper#veins	894
+yuno,142,177,6	duplicate(Aegis Warper)	Aegis Warper#yuno	894

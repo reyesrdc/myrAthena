@@ -1,0 +1,82 @@
+//===== rAthena Script =======================================
+//= Advanced Gym Pass NPC
+//===== Description: =========================================
+//= Exchange Gym Passes to learn "Enlarge Weight Limit"
+//============================================================
+
+aegis,63,80,6	script	Gym Guy	899,{
+	.@max = 10;
+	.@item = 7776;
+	.@name$ = getitemname(.@item);
+
+	mes "[Gym Guy]";
+	mes "Bring me ^1A66FF" + .@name$ + "^000000 to increase it by 200 per level.";
+	mes "You can upgrade up to ^ff0000" + .@max + "^000000 times.";
+	next;
+
+	// Menu options
+	.@menu$ = "^1A66FFUpgrade Carry Weight^000000:Restore Buff:^777777Exit^000000";
+
+	switch(select(.@menu$)) {
+		case 1: // Upgrade Carry Weight
+			if (gympassmemory >= .@max) {
+				mes "[Gym Guy]";
+				mes "You have reached the maximum limit.";
+				close;
+			}
+
+			if (!countitem(.@item)) {
+				mes "[Gym Guy]";
+				mes "It appears you're missing a ^1A66FF" + .@name$ + "^000000.";
+				close;
+			}
+
+			mes "[Gym Guy]";
+			mes "How many times do you want to increase your carrying capacity?";
+			next;
+
+			switch(select("Just Once:As many as possible")) {
+				case 1:
+					delitem .@item, 1;
+					gympassmemory += 1;
+					break;
+				case 2:
+					.@left = .@max - gympassmemory;
+					.@have = countitem(.@item);
+					.@use = (.@left > .@have) ? .@have : .@left;
+					delitem .@item, .@use;
+					gympassmemory += .@use;
+					break;
+				case 3:
+					close;
+			}
+
+			skill "ALL_INCCARRY", gympassmemory, SKILL_PERM_GRANT;
+			specialeffect2 EF_FOOD01;
+
+			mes "[Gym Guy]";
+			if (gympassmemory < .@max) {
+				mes "Done! You can still increase it ^FF0000" + (.@max - gympassmemory) + "^000000 more time(s).";
+			} else {
+				mes "Congratulations, you have reached the maximum limit.";
+			}
+			close;
+
+		case 2: // Restore Buff
+			if (gympassmemory > 0) {
+				skill "ALL_INCCARRY", gympassmemory, SKILL_PERM_GRANT;
+				specialeffect2 EF_FOOD01;
+				mes "[Gym Guy]";
+				mes "Done, you should be able to carry more stuff again.";
+			} else {
+				mes "[Gym Guy]";
+				mes "You don't have any strength to restore.";
+			}
+			close;
+
+		case 3: // No
+			mes "[Gym Guy]";
+			mes "Great! You've wasted my time.";
+			close;
+	}
+}
